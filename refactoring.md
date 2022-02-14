@@ -811,7 +811,7 @@ Time to make use of `ItemsControl`:
 -                    Text="{Binding Path=Temperature}"
 -                    Classes="textBox" />
 -       </Grid>
-+       <ItemsControl ItemsSource="{Binding Scales}">
++       <ItemsControl Items="{Binding Scales}">
 +           <ItemsControl.ItemTemplate>
 +               <DataTemplate>
 +                   <Grid>
@@ -832,5 +832,5 @@ Time to make use of `ItemsControl`:
     </StackPanel>
 ```
 
-The `ItemsControl` takes each element in its `ItemsSource` and instantiates the controls specified in its `ItemTemplate`. Every instantiation needs to know to which item it corresponds; this information is conveyed through the use of the `DataContext` property.
+The `ItemsControl` takes each element in its `Items` and instantiates the controls specified in its `ItemTemplate`. Every instantiation needs to know to which item it corresponds; this information is conveyed through the use of the `DataContext` property.
 In our specific case, given that there are three objects in `Scales`, the `ItemsControl` will produce three grids, each containing a `TextBlock` and a `TextBox`. The first `Grid` will receive a Celsius view model, the second a Fahrenheit view model and the third a Kelvin view model.

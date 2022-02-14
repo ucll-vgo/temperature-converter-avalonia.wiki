@@ -1,6 +1,6 @@
 # Bindings
 
-In this section, we discuss one of the most powerful features of WPF: bindings. For this, we need to reevaluate the design of our GUI somewhat.
+In this section, we discuss one of the most powerful features of Avalonia: bindings. For this, we need to reevaluate the design of our GUI somewhat.
 
 We will replace the three buttons by a single slider. All three text boxes should show the same temperature in different scales at all times. The slider can then be used to increase or decrease the temperature.
 
@@ -21,8 +21,8 @@ We now add a slider. A slider has a `Value` that can range from some `Minimum` t
 > * Name it `slider`.
 > * Set its `Minimum` property to 0.
 > * Set its `Maximum` property to 1000.
-> * Just like a `Button` has a `Click` event, a `Slider` has a `ValueUpdated` event. Let it be handled by a method called `SliderValueChanged`.
-> * `SliderValueChanged` should read the slider's value, convert it to &deg;C; &deg;F and K, and update the text boxes accordingly.
+> * Just like a `Button` has a `Click` event, a `Slider` has a `PropertyChanged` event. Let it be handled by a method called `SliderChanged`.
+> * `SliderChanged` should read the property 'Value' of slider, convert it to &deg;C; &deg;F and K, and update the text boxes accordingly.
 > * Remove the old `Click` handling methods.
 
 Run your program and check that moving the slider does indeed update all three text boxes. Note that it doesn't work the other way around: if you change a text box's contents, the slider does not adapt its position. This of course is to be expected, but it is a shortcoming which we'll tackle later on.
@@ -50,36 +50,17 @@ Update `MainWindow.xaml` as follows:
             <RowDefinition />
             <RowDefinition />
         </Grid.RowDefinitions>
-        <TextBlock Grid.Row="0" Text="Kelvin" Style="{StaticResource labelStyle}" />
--       <TextBox Grid.Row="1" x:Name="kelvinTextBox" Style="{StaticResource textBoxStyle}" />
-+       <TextBox Grid.Row="1" Text="{Binding ElementName=slider, Path=Value}" Style="{StaticResource textBoxStyle}" />
+        <TextBlock Grid.Row="0" Text="Kelvin" Classes="label" />
+-       <TextBox Grid.Row="1" Name="kelvinTextBox" Classes="textBox" />
++       <TextBox Grid.Row="1" Text="{Binding ElementName=slider, Path=Value}" Classes="textBoxStyle" />
     </Grid>
-    <Slider x:Name="slider" Minimum="0" Maximum="1000" ValueChanged="SliderValueChanged" />
+    <Slider Name="slider" Minimum="0" Maximum="1000" PropertyChanged="SliderChanged" />
 ```
 
 Run your program. Notice the following details:
 
 * Although we removed the C# code that updates the Kelvin text box, it still gets updated. This is due to the binding we put in place. `Text="{Binding ElementName=slider, Path=Value}"` means "I want this `Text` property to be automatically synchronized with `slider`'s `Value` property.
-* The binding works both ways: when the slider's value changes, the text box will be updated, and conversely, when you change the text box's value, the slider will jump to the corresponding position. Note that when you try this, you will have to unfocus the text box, i.e., change the text box's value, then click on another control.
-
-Apply the following change:
-
-```diff
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition />
-        </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-            <RowDefinition />
-            <RowDefinition />
-        </Grid.RowDefinitions>
-        <TextBlock Grid.Row="0" Text="Kelvin" Style="{StaticResource labelStyle}" />
--       <TextBox Grid.Row="1" Text="{Binding ElementName=slider, Path=Value}" Style="{StaticResource textBoxStyle}" />
-+       <TextBox Grid.Row="1" Text="{Binding ElementName=slider, Path=Value, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource textBoxStyle}" />
-    </Grid>
-```
-
-Run it to see what adding `UpdateSourceTrigger` has changed.
+* The binding works both ways: when the slider's value changes, the text box will be updated, and conversely, when you change the text box's value, the slider will jump to the corresponding position. 
 
 ## ValueConverters
 
@@ -118,10 +99,10 @@ public class CelsiusConverter : IValueConverter
 }
 ```
 
-The `IValueConverter` resides in the `System.Windows.Data` namespace, so you will need to add
+The `IValueConverter` resides in the `Avalonia.Data.Converters` namespace, so you will need to add
 
 ```cs
-using System.Windows.Data;
+using Avalonia.Data.Converters;
 ```
 
 at the top of the file.
@@ -136,7 +117,7 @@ Snapshot: `celsius-converter`
 > ## Exercise
 >
 > * Remove the C# code that updates the Celsius text box when the slider changes.
-> * In `MainWindow.xaml`, create a `CelsiusConverter` resource and name it `celsiusConverter`. In order to reference your own classes, you need to specify to which namespace it they belong. Notice `xmlns:local="clr-namespace:View"` on line 6: this introduces a shorthand way to refer to classes in the `View` namespace (to which your `CelsiusConverter` belongs). In other words, use `local:CelsiusConverter` to refer from within the XAML file to your `CelsiusConverter` class.
+> * In `MainWindow.xaml`, create a `CelsiusConverter` resource and name it `celsiusConverter`. In order to reference your own classes, you need to specify to which namespace it they belong. Notice `xmlns:local="clr-namespace:View.Views"` on line 6: this introduces a shorthand way to refer to classes in the `View.Views` namespace (to which your `CelsiusConverter` belongs). In other words, use `local:CelsiusConverter` to refer from within the XAML file to your `CelsiusConverter` class.
 > * Bind the Celsius text box's `Text` property to the slider's `Value` property.
 > * Have the binding update itself as soon as the user modifies the text box's contents.
 > * Tell the binding to use `celsiusConverter` as a converter. Note that we need to refer to the *object*, not the class.

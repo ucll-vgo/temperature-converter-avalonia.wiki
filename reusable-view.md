@@ -12,7 +12,7 @@ In this section, we'll show you how to develop a reusable GUI control. Admittedl
 
 ## User Controls
 
-To the view project, add a new "User Control" named `TemperatureScaleControl`. This creates two files:
+To the View directory in the view project, add a new "User Control" under "Avalonia" named `TemperatureScaleControl`. This creates two files:
 
 * `TemperatureScaleControl.xaml`
 * `TemperatureScaleControl.xaml.cs`

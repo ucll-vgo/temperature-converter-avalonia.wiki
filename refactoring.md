@@ -240,7 +240,7 @@ Run the program in debug mode (F5, or the "Start" button in the top toolbar). Ma
 
 The reason is simple: how are they supposed to know `TemperatureInKelvin` has changed? Should take check at regular intervals? That would be very inefficient. What we would prefer is that notifications are sent out each time `TemperatureInKelvin` changes, so that interested parties can act accordingly. This sounds like a job for the 'Observer Design Pattern'. Luckily, C# has this functionality built in: events.
 
-We cannot just declare any event and expect that text boxes will know to subscribe to it. Instead, WPF defines an interface `INotifyPropertyChanged` that declares an event named `PropertyChanged`. Bindings know this event: if they can find it, they will automatically make use of it to receive notifications about changes.
+We cannot just declare any event and expect that text boxes will know to subscribe to it. Instead, Avalonia defines an interface `INotifyPropertyChanged` that declares an event named `PropertyChanged`. Bindings know this event: if they can find it, they will automatically make use of it to receive notifications about changes.
 
 Let `MainWindow` implement this interface:
 
@@ -329,7 +329,7 @@ Until now, our bindings have always been of the form
 
 meaning: "Property `P`'s value must remain synchronized with that other object `O`'s property `Q`. Here, `ElementName` must refer to some element declared in that same XAML. This is a bit restrictive.
 
-What would happen if we omit the `ElementName`? You could think this is simply an error, but instead, WPF will simply use a "default object" in which to look for the path `Q`. This default object is the control's `DataContext`. Let's put this into practice:
+What would happen if we omit the `ElementName`? You could think this is simply an error, but instead, Avlonia will simply use a "default object" in which to look for the path `Q`. This default object is the control's `DataContext`. Let's put this into practice:
 
 ```diff
 In MainWindow's constructor:
@@ -402,7 +402,7 @@ Luckily, moving it in another class is not much work.
 
 Snapshot: `converter-view-model`
 
-Currently, the XAML file still "knows" about the temperature scales. It knows there are three scale (because the grid containing the text block and text box are repeated thrice), it knows the names of the scales (hardcoded as `TextBlock.Text`), and it knows which converters to use. It'd be better if we could decouple the XAML from this information. We just give it a list of objects containing all information pertaining to the different scales, and based on that the XAML should create all necessary controls. To this end, WPF offers the `ItemsControl`.
+Currently, the XAML file still "knows" about the temperature scales. It knows there are three scale (because the grid containing the text block and text box are repeated thrice), it knows the names of the scales (hardcoded as `TextBlock.Text`), and it knows which converters to use. It'd be better if we could decouple the XAML from this information. We just give it a list of objects containing all information pertaining to the different scales, and based on that the XAML should create all necessary controls. To this end, Avalonia offers the `ItemsControl`.
 
 Before introducing the `ItemsControl`, we need to move the scale-specific information away from the XAML. We already have the `ITemperatureScale` subclasses, and technically, they do contain all necessary code. However, they expose their logic in a form that is not directly consumable by XAML. We need some form of adapter class. This happens to be the exact purpose of view models.
 

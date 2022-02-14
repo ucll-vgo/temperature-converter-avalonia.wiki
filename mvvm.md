@@ -32,7 +32,7 @@ Currently, our application compiles to a single .exe file in which all three lay
 
 * The model is a library, i.e., it cannot be run directly, it has no main entry point, etc. In the Windows-world, libraries are stored as .dll-files.
 * The view model is also a library. Since it references the model, it will have to declare this dependency: "If you want to use me, you'll also add this other library named model.dll."
-* The view is something the user can run. Therefore it needs to be an .exe. It needs to declare that it is dependent on both the model.dll  and the view-model.dll. It is also the only project that should depend on WPF.
+* The view is something the user can run. Therefore it needs to be an .exe. It needs to declare that it is dependent on both the model.dll  and the view-model.dll. It is also the only project that should depend on Avalonia.
 
 > ## Exercise
 >
@@ -40,7 +40,7 @@ Currently, our application compiles to a single .exe file in which all three lay
 >
 > * In the solution explorer, right click on the solution TemperatureConverter (*not* the project).
 > * In this context menu, choose "New Project".
-> * From the list, pick Class Library. *Depending on the version of Visual Studio, you might have to make a choice between multiple types of Class Library. As of this writing, you should pick the ".NET Framework" one. If in doubt, ask the lecturer.*
+> * From the list, pick Class Library. *Depending on the version of Visual Studio, you might have to make a choice between multiple types of Class Library. As of this writing, you should pick the ".NET Standard 2.1" one. If in doubt, ask the lecturer.*
 > * Name it `Model`.
 > * Visual Studio automatically adds a file, probably named `Class1.cs`. Remove it.
 > * Repeat these steps, but use `ViewModel` as name.

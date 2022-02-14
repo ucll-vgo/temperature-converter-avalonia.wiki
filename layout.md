@@ -9,19 +9,19 @@ Note: how nice your GUI looks does not matter for this course. The purpose of th
 Right now, you should have two text boxes. One shows a temperature in &deg;C, the other in &deg;F, but it is definitely not clear which text box corresponds to which temperature scale. Let's add labels.
 
 ```diff
-    <Window x:Class="View.MainWindow"
-            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    <Window xmlns="https://github.com/avaloniaui"
             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-            xmlns:local="clr-namespace:View"
-            mc:Ignorable="d"
-            Title="MainWindow" Height="350" Width="525">
+            mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+            x:Class="View.Views.MainWindow"
+            Icon="/Assets/avalonia-logo.ico"
+            Title="View">
         <StackPanel>
 +           <TextBlock Text="Celsius" />
-            <TextBox x:Name="celsiusTextBox" />
+            <TextBox Name="celsiusTextBox" />
 +           <TextBlock Text="Fahrenheit" />
-            <TextBox x:Name="fahrenheitTextBox" />
+            <TextBox Name="fahrenheitTextBox" />
             <Button Content="Convert to Celsius" Click="ConvertToCelsius" />
             <Button Content="Convert to Fahrenheit" Click="ConvertToFahrenheit" />
         </StackPanel>
@@ -31,21 +31,21 @@ Right now, you should have two text boxes. One shows a temperature in &deg;C, th
 A `TextBlock`, not to be confused with `TextBox`, can be used to add text to your GUI. We can make it stand out a bit more:
 
 ```diff
-    <Window x:Class="View.MainWindow"
-            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    <Window xmlns="https://github.com/avaloniaui"
             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-            xmlns:local="clr-namespace:View"
-            mc:Ignorable="d"
-            Title="MainWindow" Height="350" Width="525">
+            mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+            x:Class="View.Views.MainWindow"
+            Icon="/Assets/avalonia-logo.ico"
+            Title="View">
         <StackPanel>
 -           <TextBlock Text="Celsius" />
 +           <TextBlock Text="Celsius" Background="#AAA" />
-            <TextBox x:Name="celsiusTextBox" />
+            <TextBox Name="celsiusTextBox" />
 -           <TextBlock Text="Fahrenheit" />
 +           <TextBlock Text="Fahrenheit" Background="#AAA" />
-            <TextBox x:Name="fahrenheitTextBox" />
+            <TextBox Name="fahrenheitTextBox" />
             <Button Content="Convert to Celsius" Click="ConvertToCelsius" />
             <Button Content="Convert to Fahrenheit" Click="ConvertToFahrenheit" />
         </StackPanel>
@@ -78,7 +78,7 @@ There are many possibilities, but how would we fit all that information in a `Ba
 Fortunately, these is a cleaner way. First, you need to know that XAML does nothing magical: it merely describes which objects to create. You can create a whole GUI without any XAML, instead creating every control in C#:
 
 ```xaml
-<Button x:Name="button" Content="Click me" FontSize="16" />
+<Button Name="button" Content="Click me" FontSize="16" />
 ```
 
 is equivalent to
@@ -150,14 +150,14 @@ and
 describe the exact same thing. Of course, it does not make much sense to use the property element syntax here, as it is much less readable. But it will certainly come in handy for our fancy background:
 
 ```diff
-    <Window x:Class="View.MainWindow"
-            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    <Window xmlns="https://github.com/avaloniaui"
             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-            xmlns:local="clr-namespace:View"
-            mc:Ignorable="d"
-            Title="MainWindow" Height="350" Width="525">
+            mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+            x:Class="View.Views.MainWindow"
+            Icon="/Assets/avalonia-logo.ico"
+            Title="View">
         <StackPanel>
 -           <TextBlock Text="Celsius" Background="#AAA" FontWeight="Bold" FontSize="16" Padding="2" />
 +           <TextBlock Text="Celsius" FontWeight="Bold" FontSize="16" Padding="2">
@@ -168,7 +168,7 @@ describe the exact same thing. Of course, it does not make much sense to use the
 +                   </LinearGradientBrush>
 +               </TextBlock.Background>
 +           </TextBlock>
-            <TextBox x:Name="celsiusTextBox" HorizontalContentAlignment="Center" FontSize="16" />
+            <TextBox Name="celsiusTextBox" HorizontalContentAlignment="Center" FontSize="16" />
 -           <TextBlock Text="Fahrenheit" Background="#AAA" FontWeight="Bold" FontSize="16" Padding="2" />
 +           <TextBlock Text="Fahrenheit" FontWeight="Bold" FontSize="16" Padding="2">
 +               <TextBlock.Background>
@@ -178,7 +178,7 @@ describe the exact same thing. Of course, it does not make much sense to use the
 +                   </LinearGradientBrush>
 +               </TextBlock.Background>
 +           </TextBlock>
-            <TextBox x:Name="fahrenheitTextBox" HorizontalContentAlignment="Center" FontSize="16" />
+            <TextBox Name="fahrenheitTextBox" HorizontalContentAlignment="Center" FontSize="16" />
             <Button Content="Convert to Celsius" Click="ConvertToCelsius" FontSize="16" />
             <Button Content="Convert to Fahrenheit" Click="ConvertToFahrenheit" FontSize="16" />
         </StackPanel>
@@ -241,14 +241,14 @@ There's actually still a lot of redundancy: the `FontWeight`, `FontSize`, etc. a
 Styles are Avalonia's answer to your wishes. We show how to group all text blocks' properties in a style:
 
 ```diff
-    <Window x:Class="View.MainWindow"
-            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    <Window xmlns="https://github.com/avaloniaui"
             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-            xmlns:local="clr-namespace:View"
-            mc:Ignorable="d"
-            Title="MainWindow" Height="350" Width="525">
+            mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+            x:Class="View.Views.MainWindow"
+            Icon="/Assets/avalonia-logo.ico"
+            Title="View">
 -        <Window.Resources>
 -           <LinearGradientBrush x:Key="labelBackgroundBrush" StartPoint="0,0" EndPoint="1,0">
 -               <GradientStop Color="Gray" Offset="0" />
@@ -273,10 +273,10 @@ Styles are Avalonia's answer to your wishes. We show how to group all text block
         <StackPanel>
 -           <TextBlock Text="Celsius" FontWeight="Bold" FontSize="16" Padding="2" Background="{StaticResource labelBackgroundBrush}" />
 +           <TextBlock Text="Celsius" Classes="label" />
-            <TextBox x:Name="celsiusTextBox" HorizontalContentAlignment="Center" FontSize="16" />
+            <TextBox Name="celsiusTextBox" HorizontalContentAlignment="Center" FontSize="16" />
 -           <TextBlock Text="Fahrenheit" FontWeight="Bold" FontSize="16" Padding="2" Background="{StaticResource labelBackgroundBrush}" />
 +           <TextBlock Text="Fahrenheit" Classes="label" />
-            <TextBox x:Name="fahrenheitTextBox" HorizontalContentAlignment="Center" FontSize="16" />
+            <TextBox Name="fahrenheitTextBox" HorizontalContentAlignment="Center" FontSize="16" />
             <Button Content="Convert to Celsius" Click="ConvertToCelsius" FontSize="16" />
             <Button Content="Convert to Fahrenheit" Click="ConvertToFahrenheit" FontSize="16" />
         </StackPanel>
@@ -315,9 +315,9 @@ First, remove the Celsius related controls:
 ```diff
     <StackPanel>
 -       <TextBlock Text="Celsius" Classes="label" />
--       <TextBox x:Name="celsiusTextBox" Classes="textbox" />
+-       <TextBox Name="celsiusTextBox" Classes="textbox" />
         <TextBlock Text="Fahrenheit" Classes="label" />
-        <TextBox x:Name="fahrenheitTextBox" Classes="textBox" />
+        <TextBox Name="fahrenheitTextBox" Classes="textBox" />
 -       <Button Content="Convert to Celsius" Click="ConvertToCelsius" Classes="button" />
         <Button Content="Convert to Fahrenheit" Click="ConvertToFahrenheit" Classes="button" />
     </StackPanel>
@@ -337,11 +337,11 @@ and add the following code:
 +               <RowDefinition />
 +           </Grid.RowDefinitions>
 +           <TextBlock Grid.Row="0" Text="Celsius" Classes="label" />
-+           <TextBox Grid.Row="1"  x:Name="celsiusTextBox" Classes="textBox" />
++           <TextBox Grid.Row="1" Name="celsiusTextBox" Classes="textBox" />
 +           <Button Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Content="Convert" Click="ConvertToFahrenheit" Classes="button" />
 +       </Grid>
         <TextBlock Text="Fahrenheit" Classes="label" />
-        <TextBox x:Name="fahrenheitTextBox" Classes="textBox" />
+        <TextBox Name="fahrenheitTextBox" Classes="textBox" />
         <Button Content="Convert to Celsius" Click="ConvertToCelsius" Classes="button" />
     </StackPanel>
 ```
@@ -380,7 +380,7 @@ Run the program, and you'll notice that the grid chose to make its column the sa
             <RowDefinition />
         </Grid.RowDefinitions>
         <TextBlock Grid.Row="0" Text="Celsius" Classes="label" />
-        <TextBox Grid.Row="1"  x:Name="celsiusTextBox" Classes="textBox" />
+        <TextBox Grid.Row="1"  Name="celsiusTextBox" Classes="textBox" />
         <Button Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Content="Convert" Click="ConvertToFahrenheit" Classes="button" />
     </Grid>
 ```

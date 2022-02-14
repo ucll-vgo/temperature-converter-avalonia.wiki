@@ -23,14 +23,14 @@ The Solution Explorer shows you which projects populate your solution and which 
 We now add a `TextBox`. In `MainWindow.xaml`, perform the following changes:
 
 ```diff
-    <Window x:Class="View.MainWindow"
-            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    <Window xmlns="https://github.com/avaloniaui"
             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-            xmlns:local="clr-namespace:View"
-            mc:Ignorable="d"
-            Title="MainWindow" Height="350" Width="525">
+            mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+            x:Class="View.Views.MainWindow"
+            Icon="/Assets/avalonia-logo.ico"
+            Title="View">
 -       <Grid>
 
 -       </Grid>
@@ -43,14 +43,14 @@ If you run your project (`CTRL+F5`), a window with a text box in it should appea
 Next, add a button:
 
 ```diff
-    <Window x:Class="View.MainWindow"
-            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    <Window xmlns="https://github.com/avaloniaui"
             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-            xmlns:local="clr-namespace:View"
-            mc:Ignorable="d"
-            Title="MainWindow" Height="350" Width="525">
+            mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+            x:Class="View.Views.MainWindow"
+            Icon="/Assets/avalonia-logo.ico"
+            Title="View">
         <TextBox />
 +       <Button />
     </Window>

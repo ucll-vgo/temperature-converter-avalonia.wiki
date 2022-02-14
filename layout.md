@@ -67,7 +67,7 @@ Snapshot tag: `post-properties-exercise`
 # Property Element Syntax
 
 Say we want to give the text blocks a nicer background, like a nice gradient effect that goes from gray to white.
-WPF offers many options, among which:
+Avalonia offers many options, among which:
 
 * Linear gradients smoothly change from one color to another along an axis of your own choice: vertically, horizontally, diagonally, &hellip;
 * Circular gradients
@@ -238,7 +238,7 @@ Snapshot: `linear-brush-resource`
 
 There's actually still a lot of redundancy: the `FontWeight`, `FontSize`, etc. are all repeated. We would like to bundle these together and tell a control to "use this set of properties."
 
-Styles are WPF's answer to your wishes. We show how to group all text blocks' properties in a style:
+Styles are Avalonia's answer to your wishes. We show how to group all text blocks' properties in a style:
 
 ```diff
     <Window x:Class="View.MainWindow"
@@ -351,7 +351,7 @@ Notice the following details:
 * A `Grid`'s columns and rows are specified using `Grid.ColumnDefinitions` and `Grid.RowDefinitions` respectively.
 * To indicate in which grid cell a control belongs, you need to make use of *attached properties*, namely `Grid.Row`, `Grid.Column` and `Grid.RowSpan` in our example.
 
-The `Grid.Row`, `Grid.Column` and `Grid.RowSpan` properties should arise suspicion: they clearly belong to `Grid`, but they're added as properties to other controls. It's as if you set a field defined as a member of class `A` on an object of class `B`. Attached properties are WPF's solution to the need to be able to attach extra data to other objects. In our case, the grid wants to be able to iterate through all of its children and ask each "where should I put you?"
+The `Grid.Row`, `Grid.Column` and `Grid.RowSpan` properties should arise suspicion: they clearly belong to `Grid`, but they're added as properties to other controls. It's as if you set a field defined as a member of class `A` on an object of class `B`. Attached properties are Avalonia's solution to the need to be able to attach extra data to other objects. In our case, the grid wants to be able to iterate through all of its children and ask each "where should I put you?"
 
 While it is allowed to add `Grid.Row`, etc. to any control, it only makes sense if you add them to the direct children of a grid. In all other cases, they'll just be ignored:
 

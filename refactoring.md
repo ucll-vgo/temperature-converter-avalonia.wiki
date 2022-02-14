@@ -154,34 +154,35 @@ public double TemperatureInKelvin { get; set; }
 To redirect all bindings to `TemperatureInKelvin`, we need to be able to express that this property is located in `MainWindow`. Let's therefore give the window a name:
 
 ```diff
-    <Window x:Class="View.MainWindow"
-            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    <Window xmlns="https://github.com/avaloniaui"
             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-            xmlns:local="clr-namespace:View"
-            mc:Ignorable="d"
-+           x:Name="mainWindow"
-            Title="MainWindow" Height="350" Width="525">
+            xmlns:local="clr-namespace:View.Views"
+            mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+            x:Class="View.Views.MainWindow"
+            Icon="/Assets/avalonia-logo.ico"
++           Name="mainWindow"
+            Title="View">
 ```
 
 Update the bindings. For example, for Celsius:
 
 ```diff
     <TextBox Grid.Row="1"
-                Style="{StaticResource textBoxStyle}"
+                Classes="textBox"
                 Text="{Binding
 -                          ElementName=slider,
 -                          Path=Value,
 +                          ElementName=mainWindow,
 +                          Path=TemperatureInKelvin,
-                           Converter={StaticResource celsiusConverter}, UpdateSourceTrigger=PropertyChanged}" />
+                           Converter={StaticResource celsiusConverter}}" />
 ```
 
 Bind the slider's value:
 
 ```diff
-    <Slider x:Name="slider"
+    <Slider Name="slider"
 +           Value="{Binding ElementName=mainWindow, Path=TemperatureInKelvin}"
             Minimum="0"
             Maximum="1000" />
@@ -343,7 +344,7 @@ In MainWindow's constructor:
 
 In MainWindow.xaml:
 
-    <Slider x:Name="slider"
+    <Slider Name="slider"
 -           Value="{Binding ElementName=mainWindow, Path=TemperatureInKelvin}"
 +           Value="{Binding Path=TemperatureInKelvin}"
             Minimum="0"
@@ -372,12 +373,11 @@ MainWindow constructor
 Repeat for each text box
 
     <TextBox Grid.Row="1"
-                Style="{StaticResource textBoxStyle}"
+                Classses="textBox"
                 Text="{Binding
 -                          ElementName=mainWindow,
                            Path=TemperatureInKelvin,
-                           Converter={StaticResource celsiusConverter},
-                           UpdateSourceTrigger=PropertyChanged}" />
+                           Converter={StaticResource celsiusConverter}}" />
 
 ```
 
@@ -687,15 +687,14 @@ Lastly, we need to update our bindings. The Celsius-related bindings become:
             <RowDefinition />
             <RowDefinition />
         </Grid.RowDefinitions>
--       <TextBlock Grid.Row="0" Text="Celsius" Style="{StaticResource labelStyle}" />
-+       <TextBlock Grid.Row="0" Text="{Binding Name}" Style="{StaticResource labelStyle}" />
+-       <TextBlock Grid.Row="0" Text="Celsius" Classes="label" />
++       <TextBlock Grid.Row="0" Text="{Binding Name}" Classes="label" />
         <TextBox Grid.Row="1"
-                    Style="{StaticResource textBoxStyle}"
+                    Classes="textBox"
                     Text="{Binding
 -                              Path=TemperatureInKelvin,
 -                              Converter={StaticResource fahrenheitConverter},
-+                              Path=Temperature,
-                               UpdateSourceTrigger=PropertyChanged}" />
++                              Path=Temperature}" />
     </Grid>
 ```
 
@@ -781,10 +780,10 @@ Time to make use of `ItemsControl`:
 -               <RowDefinition />
 -               <RowDefinition />
 -           </Grid.RowDefinitions>
--           <TextBlock Grid.Row="0" Text="{Binding Name}" Style="{StaticResource labelStyle}" />
+-           <TextBlock Grid.Row="0" Text="{Binding Name}" Classes="label" />
 -           <TextBox Grid.Row="1"
--                    Style="{StaticResource textBoxStyle}"
--                    Text="{Binding Path=Temperature, UpdateSourceTrigger=PropertyChanged}" />
+-                    Classes="textBox"
+-                    Text="{Binding Path=Temperature}" />
 -       </Grid>
 -       <Grid DataContext="{Binding Fahrenheit}">
 -           <Grid.ColumnDefinitions>
@@ -794,10 +793,10 @@ Time to make use of `ItemsControl`:
 -               <RowDefinition />
 -               <RowDefinition />
 -           </Grid.RowDefinitions>
--           <TextBlock Grid.Row="0" Text="{Binding Name}" Style="{StaticResource labelStyle}" />
+-           <TextBlock Grid.Row="0" Text="{Binding Name}" Classes="label" />
 -           <TextBox Grid.Row="1"
--                    Style="{StaticResource textBoxStyle}"
--                    Text="{Binding Path=Temperature, UpdateSourceTrigger=PropertyChanged}" />
+-                    Classes="textBox"
+-                    Text="{Binding Path=Temperature}" />
 -       </Grid>
 -       <Grid  DataContext="{Binding Kelvin}">
 -           <Grid.ColumnDefinitions>
@@ -807,10 +806,10 @@ Time to make use of `ItemsControl`:
 -               <RowDefinition />
 -               <RowDefinition />
 -           </Grid.RowDefinitions>
--           <TextBlock Grid.Row="0" Text="{Binding Name}" Style="{StaticResource labelStyle}" />
+-           <TextBlock Grid.Row="0" Text="{Binding Name}" Classes="label" />
 -           <TextBox Grid.Row="1"
--                    Text="{Binding Path=Temperature, UpdateSourceTrigger=PropertyChanged}"
--                    Style="{StaticResource textBoxStyle}" />
+-                    Text="{Binding Path=Temperature}"
+-                    Classes="textBox" />
 -       </Grid>
 +       <ItemsControl ItemsSource="{Binding Scales}">
 +           <ItemsControl.ItemTemplate>
@@ -823,13 +822,13 @@ Time to make use of `ItemsControl`:
 +                           <RowDefinition />
 +                           <RowDefinition />
 +                       </Grid.RowDefinitions>
-+                       <TextBlock Grid.Row="0" Text="{Binding Name}" Style="{StaticResource labelStyle}" />
-+                       <TextBox Grid.Row="1" Style="{StaticResource textBoxStyle}" Text="{Binding Path=Temperature, UpdateSourceTrigger=PropertyChanged}" />
++                       <TextBlock Grid.Row="0" Text="{Binding Name}" Classes="label" />
++                       <TextBox Grid.Row="1" Classes="textBox" Text="{Binding Path=Temperature}" />
 +                   </Grid>
 +               </DataTemplate>
 +           </ItemsControl.ItemTemplate>
 +       </ItemsControl>
-        <Slider x:Name="slider" Value="{Binding Path=TemperatureInKelvin}" Minimum="0" Maximum="1000" />
+        <Slider Name="slider" Value="{Binding Path=TemperatureInKelvin}" Minimum="0" Maximum="1000" />
     </StackPanel>
 ```
 

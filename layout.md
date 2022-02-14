@@ -314,12 +314,12 @@ First, remove the Celsius related controls:
 
 ```diff
     <StackPanel>
--       <TextBlock Text="Celsius" Style="{StaticResource labelStyle}" />
--       <TextBox x:Name="celsiusTextBox" Style="{StaticResource textBoxStyle}" />
-        <TextBlock Text="Fahrenheit" Style="{StaticResource labelStyle}" />
-        <TextBox x:Name="fahrenheitTextBox" Style="{StaticResource textBoxStyle}" />
--       <Button Content="Convert to Celsius" Click="ConvertToCelsius" Style="{StaticResource buttonStyle}" />
-        <Button Content="Convert to Fahrenheit" Click="ConvertToFahrenheit" Style="{StaticResource buttonStyle}" />
+-       <TextBlock Text="Celsius" Classes="label" />
+-       <TextBox x:Name="celsiusTextBox" Classes="textbox" />
+        <TextBlock Text="Fahrenheit" Classes="label" />
+        <TextBox x:Name="fahrenheitTextBox" Classes="textBox" />
+-       <Button Content="Convert to Celsius" Click="ConvertToCelsius" Classes="button" />
+        <Button Content="Convert to Fahrenheit" Click="ConvertToFahrenheit" Classes="button" />
     </StackPanel>
 ```
 
@@ -336,13 +336,13 @@ and add the following code:
 +               <RowDefinition />
 +               <RowDefinition />
 +           </Grid.RowDefinitions>
-+           <TextBlock Grid.Row="0" Text="Celsius" Style="{StaticResource labelStyle}" />
-+           <TextBox Grid.Row="1"  x:Name="celsiusTextBox" Style="{StaticResource textBoxStyle}" />
-+           <Button Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Content="Convert" Click="ConvertToFahrenheit" Style="{StaticResource buttonStyle}" />
++           <TextBlock Grid.Row="0" Text="Celsius" Classes="label" />
++           <TextBox Grid.Row="1"  x:Name="celsiusTextBox" Classes="textBox" />
++           <Button Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Content="Convert" Click="ConvertToFahrenheit" Classes="button" />
 +       </Grid>
-        <TextBlock Text="Fahrenheit" Style="{StaticResource labelStyle}" />
-        <TextBox x:Name="fahrenheitTextBox" Style="{StaticResource textBoxStyle}" />
-        <Button Content="Convert to Celsius" Click="ConvertToCelsius" Style="{StaticResource buttonStyle}" />
+        <TextBlock Text="Fahrenheit" Classes="label" />
+        <TextBox x:Name="fahrenheitTextBox" Classes="textBox" />
+        <Button Content="Convert to Celsius" Click="ConvertToCelsius" Classes="button" />
     </StackPanel>
 ```
 
@@ -379,9 +379,9 @@ Run the program, and you'll notice that the grid chose to make its column the sa
             <RowDefinition />
             <RowDefinition />
         </Grid.RowDefinitions>
-        <TextBlock Grid.Row="0" Text="Celsius" Style="{StaticResource labelStyle}" />
-        <TextBox Grid.Row="1"  x:Name="celsiusTextBox" Style="{StaticResource textBoxStyle}" />
-        <Button Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Content="Convert" Click="ConvertToFahrenheit" Style="{StaticResource buttonStyle}" />
+        <TextBlock Grid.Row="0" Text="Celsius" Classes="label" />
+        <TextBox Grid.Row="1"  x:Name="celsiusTextBox" Classes="textBox" />
+        <Button Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Content="Convert" Click="ConvertToFahrenheit" Classes="button" />
     </Grid>
 ```
 

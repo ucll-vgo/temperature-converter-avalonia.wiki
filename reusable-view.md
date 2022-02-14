@@ -28,7 +28,7 @@ Snapshot: `temperature-scale-control`
 
 Currently, the `TemperatureScaleControl` receives its data from the `DataContext`. This is not a particularly good solution as it is very implicit: nowhere does the `TemperatureScaleControl` clearly declare what inputs in requires. Compare this to `Button`, where you can look up the documentation or use Visual Studio's autocomplete and see it has properties such as `Content`, `Background`, `Command`, and so on. In order to bring similar user-friendliness to our `TemperatureScaleControl`, we'll need to explicitly declare which properties it expects.
 
-## Dependency Properties
+## Styled Properties
 
 Our `TemperatureScaleControl` can be parameterized in many ways:
 
@@ -39,7 +39,7 @@ Our `TemperatureScaleControl` can be parameterized in many ways:
 
 We could define properties for all these, but that would make this tutorial unnecessarily repetitive. Instead, we'll focus on the two most important aspects: the header's text and the text box's value.
 
-If we were to look at how standard controls (`Button`, `TextBlock`, `TextBox`, `Slider`, ...) worked internally, we'd see that they don't rely on regular properties as we've been using now. Instead, their properties are *dependency properties*. These are not some new language feature, but merely classes defined by WPF. You can see them as `Cell`s on steroids, as they offer much more functionality:
+If we were to look at how standard controls (`Button`, `TextBlock`, `TextBox`, `Slider`, ...) worked internally, we'd see that they don't rely on regular properties as we've been using now. Instead, their properties are *styled properties*. These are not some new language feature, but merely classes defined by Avalonia. You can see them as `Cell`s on steroids, as they offer much more functionality:
 
 * Like `Cell`s, they are observable.
 * They can inherit their value from their parent. We relied on this when using `DataContext`s.
@@ -48,14 +48,14 @@ If we were to look at how standard controls (`Button`, `TextBlock`, `TextBox`, `
   * you could *at the same time* have a style setting the same property (`<Setter Property="Background" Value="Blue">`)
   * you could also add an animation that activates when the user hovers his mouse over the control
 
-  Dependency properties have a way of telling which of these values "wins."
+  Styled properties have a way of telling which of these values "wins."
 * They can validate their value.
 * They can coerce their value into a valid range.
-* *Attached* dependency properties (like `Grid.Row` and `Grid.Column`) can be added to any control.
+* *Attached* properties (like `Grid.Row` and `Grid.Column`) can be added to any control.
 
-Based on this, you'd think dependency properties are complex beasts. And you would be right about that. That is why we'll limit ourselves to the very basics, since this tutorial does not have the ambition to make you a WPF guru, but to improve your programming skills in general.
+Based on this, you'd think styled properties are complex beasts. And you would be right about that. That is why we'll limit ourselves to the very basics, since this tutorial does not have the ambition to make you a Avalonia guru, but to improve your programming skills in general.
 
-Let's simply start with the header. In `TemperatureScaleControl.xaml.cs`, add a definition for the `Header` dependency property. Note that Visual Studio offers a shortcut using code snippets: simply type `propdp` and press `TAB`. Make sure you fill in the right values where needed. The final code should look like this:
+Let's simply start with the header. In `TemperatureScaleControl.xaml.cs`, add a definition for the `Header` styled property. Make sure you fill in the right values where needed. The final code should look like this:
 
 ```diff
     public partial class TemperatureScaleControl : UserControl
@@ -67,16 +67,16 @@ Let's simply start with the header. In `TemperatureScaleControl.xaml.cs`, add a 
 
 +       public string Header
 +       {
-+           get { return (string)GetValue(HeaderProperty); }
++           get { return GetValue(HeaderProperty); }
 +           set { SetValue(HeaderProperty, value); }
 +       }
 
-+       public static readonly DependencyProperty HeaderProperty =
-+           DependencyProperty.Register("Header", typeof(string), typeof(TemperatureScaleControl), new PropertyMetadata(""));
++       public static readonly StyledProperty<string> HeaderProperty = 
++           AvaloniaProperty.Register<TemperatureScaleControl, string>("Header", "");
     }
 ```
 
-We need to tell the text box to get its text from this `Header` dependency property. Go to `TemperatureScaleControl.xaml`.
+We need to tell the text box to get its text from this `Header` styled property. Go to `TemperatureScaleControl.xaml`.
 
 ```diff
     <Grid>
@@ -87,24 +87,24 @@ We need to tell the text box to get its text from this `Header` dependency prope
             <RowDefinition />
             <RowDefinition />
         </Grid.RowDefinitions>
--       <TextBlock Grid.Row="0" Text="{Binding Name}" Style="{StaticResource labelStyle}" />
-+       <TextBlock Grid.Row="0" Text="{Binding Path=Header, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=UserControl}}" Style="{StaticResource labelStyle}" />
+-       <TextBlock Grid.Row="0" Text="{Binding Name}" Classes="label" />
++       <TextBlock Grid.Row="0" Text="{Binding Path=Header, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=UserControl}}" Classes="label" />
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="auto" />
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="auto" />
             </Grid.ColumnDefinitions>
-            <Button Grid.Column="0" Content="-" Style="{StaticResource buttonStyle}" Command="{Binding Decrement}" />
+            <Button Grid.Column="0" Content="-" Classes="button" Command="{Binding Decrement}" />
             <TextBox Grid.Column="1"
-                                     Style="{StaticResource textBoxStyle}"
-                                     Text="{Binding Path=Temperature.Value, UpdateSourceTrigger=PropertyChanged}" />
-            <Button Grid.Column="2" Content="+" Style="{StaticResource buttonStyle}" Command="{Binding Increment}" />
+                                     Classes="textBox"
+                                     Text="{Binding Path=Temperature.Value}" />
+            <Button Grid.Column="2" Content="+" Classes="button" Command="{Binding Increment}" />
         </Grid>
     </Grid>
 ```
 
-While we could have given the user control a name and used that in the binding (`ElementName=name`), we made use of `RelativeSource` which enables us to tell WPF to look up the tree for a control of type `UserControl`.
+While we could have given the user control a name and used that in the binding (`ElementName=name`), we made use of `RelativeSource` which enables us to tell Avalonia to look up the tree for a control of type `UserControl`.
 
 Lastly, we need to go to `MainWindow.xaml` to bind `Header` to the `DataContext`:
 
@@ -118,7 +118,7 @@ Lastly, we need to go to `MainWindow.xaml` to bind `Header` to the `DataContext`
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
-        <Slider x:Name="slider" Value="{Binding Path=TemperatureInKelvin.Value}" Minimum="0" Maximum="1000" />
+        <Slider Name="slider" Value="{Binding Path=TemperatureInKelvin.Value}" Minimum="0" Maximum="1000" />
     </StackPanel>
 ```
 
@@ -128,7 +128,7 @@ Snapshot: `header`
 
 > ## Exercise
 >
-> Create a second dependency property.
+> Create a second styled property.
 >
 > * Name it `Value`.
 > * Its type is `double`.
@@ -137,7 +137,7 @@ Snapshot: `header`
 
 Snapshot: `value`
 
-If you run your application, you will notice that editing the text boxes has no effect on the other controls. This is due to the fact that if you define a new dependency property, the default mode of binding is one way, i.e., the binding will only read values from its target but not update it. In order to fix this, you can explicitly mention you want a two-way binding in `MainWindow.xaml`:
+If you run your application, you will notice that editing the text boxes has no effect on the other controls. This is due to the fact that if you define a new styled property, the default mode of binding is one way, i.e., the binding will only read values from its target but not update it. In order to fix this, you can explicitly mention you want a two-way binding in `MainWindow.xaml`:
 
 ```
 {Binding ..., Mode=TwoWay}
@@ -146,12 +146,9 @@ If you run your application, you will notice that editing the text boxes has no 
 You can also change the default mode of bindings on `Value`:
 
 ```diff
-    public static readonly DependencyProperty ValueProperty =
-        DependencyProperty.Register("Value",
-                                    typeof(double),
-                                    typeof(TemperatureScaleControl),
--                                   new PropertyMetaData(0.0));
-+                                   new FrameworkPropertyMetadata(0.0, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault));
+    public static readonly StyledProperty<double> ValueProperty = 
+-       AvaloniaProperty.Register<TemperatureScaleControl, double>("Value", 0.0);
++       AvaloniaProperty.Register<TemperatureScaleControl, double>("Value", 0.0, defaultBindingMode: BindingMode.TwoWay);
 ```
 
 Snapshot: `default-binding-mode`

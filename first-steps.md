@@ -211,7 +211,7 @@ In order to implement step 1, we need a way to refer to the text box. Let's give
             Title="MainWindow" Height="350" Width="525">
         <StackPanel>
 -           <TextBox />
-+           <TextBox x:Name="textBox" />
++           <TextBox Name="textBox" />
             <Button Content="Convert to Celsius" Click="ConvertToCelsius" />
         </StackPanel>
     </Window>

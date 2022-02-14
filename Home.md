@@ -3,9 +3,9 @@
 Avalonia framework does not come by default with Visual Studio. You'll have to add support for Avalonia by installing a plugin.
 
 For all Visual Studio version before 2022
-- https://marketplace.visualstudio.com/items?itemName=AvaloniaTeam.AvaloniaforVisualStudio
+- [Plugin](https://marketplace.visualstudio.com/items?itemName=AvaloniaTeam.AvaloniaforVisualStudio)
 For Visual Sutdio 2022 and later
-- https://marketplace.visualstudio.com/items?itemName=AvaloniaTeam.AvaloniaVS
+- [Plugin](https://marketplace.visualstudio.com/items?itemName=AvaloniaTeam.AvaloniaVS)
 
 # Disclaimer
 

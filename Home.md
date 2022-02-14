@@ -1,3 +1,12 @@
+# Avalonia Installation
+
+Avalonia framework does not come by default with Visual Studio. You'll have to add support for Avalonia by installing a plugin.
+
+For all Visual Studio version before 2022
+- https://marketplace.visualstudio.com/items?itemName=AvaloniaTeam.AvaloniaforVisualStudio
+For Visual Sutdio 2022 and later
+- https://marketplace.visualstudio.com/items?itemName=AvaloniaTeam.AvaloniaVS
+
 # Disclaimer
 
 This tutorial teaches you the basics of Avalonia. Many students have the bad habit of viewing this as an exercise they're supposed to make, a randomly imposed obstacle that keeps then from starting work on the actual project that will be graded.

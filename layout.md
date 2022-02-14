@@ -162,7 +162,7 @@ describe the exact same thing. Of course, it does not make much sense to use the
 -           <TextBlock Text="Celsius" Background="#AAA" FontWeight="Bold" FontSize="16" Padding="2" />
 +           <TextBlock Text="Celsius" FontWeight="Bold" FontSize="16" Padding="2">
 +               <TextBlock.Background>
-+                   <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
++                   <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
 +                       <GradientStop Color="Gray" Offset="0" />
 +                       <GradientStop Color="White" Offset="1" />
 +                   </LinearGradientBrush>
@@ -172,7 +172,7 @@ describe the exact same thing. Of course, it does not make much sense to use the
 -           <TextBlock Text="Fahrenheit" Background="#AAA" FontWeight="Bold" FontSize="16" Padding="2" />
 +           <TextBlock Text="Fahrenheit" FontWeight="Bold" FontSize="16" Padding="2">
 +               <TextBlock.Background>
-+                   <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
++                   <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
 +                       <GradientStop Color="Gray" Offset="0" />
 +                       <GradientStop Color="White" Offset="1" />
 +                   </LinearGradientBrush>
@@ -249,15 +249,16 @@ Styles are WPF's answer to your wishes. We show how to group all text blocks' pr
             xmlns:local="clr-namespace:View"
             mc:Ignorable="d"
             Title="MainWindow" Height="350" Width="525">
-        <Window.Resources>
+-        <Window.Resources>
 -           <LinearGradientBrush x:Key="labelBackgroundBrush" StartPoint="0,0" EndPoint="1,0">
 -               <GradientStop Color="Gray" Offset="0" />
 -               <GradientStop Color="White" Offset="1" />
 -           </LinearGradientBrush>
-+           <Style x:Key="labelStyle" TargetType="{x:Type TextBlock}">
++        <Window.Styles>
++           <Style Selector="TextBlock.label">
 +               <Setter Property="Background">
 +                   <Setter.Value>
-+                       <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
++                       <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
 +                           <GradientStop Color="Gray" Offset="0" />
 +                           <GradientStop Color="White" Offset="1" />
 +                       </LinearGradientBrush>
@@ -270,10 +271,10 @@ Styles are WPF's answer to your wishes. We show how to group all text blocks' pr
         </Window.Resources>
         <StackPanel>
 -           <TextBlock Text="Celsius" FontWeight="Bold" FontSize="16" Padding="2" Background="{StaticResource labelBackgroundBrush}" />
-+           <TextBlock Text="Celsius" Style="{StaticResource labelStyle}" />
++           <TextBlock Text="Celsius" Classes="label" />
             <TextBox x:Name="celsiusTextBox" HorizontalContentAlignment="Center" FontSize="16" />
 -           <TextBlock Text="Fahrenheit" FontWeight="Bold" FontSize="16" Padding="2" Background="{StaticResource labelBackgroundBrush}" />
-+           <TextBlock Text="Fahrenheit" Style="{StaticResource labelStyle}" />
++           <TextBlock Text="Fahrenheit" Classes="label" />
             <TextBox x:Name="fahrenheitTextBox" HorizontalContentAlignment="Center" FontSize="16" />
             <Button Content="Convert to Celsius" Click="ConvertToCelsius" FontSize="16" />
             <Button Content="Convert to Fahrenheit" Click="ConvertToFahrenheit" FontSize="16" />

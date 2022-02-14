@@ -402,7 +402,7 @@ Let's now make use of `Derived`:
 Update the XAML:
 
 ```diff
-<ItemsControl ItemsSource="{Binding Scales}">
+<ItemsControl Items="{Binding Scales}">
         <ItemsControl.ItemTemplate>
             <DataTemplate>
                 <Grid>
@@ -413,13 +413,11 @@ Update the XAML:
                         <RowDefinition />
                         <RowDefinition />
                     </Grid.RowDefinitions>
-                    <TextBlock Grid.Row="0" Text="{Binding Name}" Style="{StaticResource labelStyle}" />
+                    <TextBlock Grid.Row="0" Text="{Binding Name}" Classes="label" />
                     <TextBox Grid.Row="1"
-                             Style="{StaticResource textBoxStyle}"
-                             Text="{Binding
--                                       Path=Temperature,
-+                                       Path=Temperature.Value,
-                                        UpdateSourceTrigger=PropertyChanged}" />
+                             Classes="textBox"
+-                            Text="{Binding Path=Temperature}" />
++                            Text="{Binding Path=Temperature.Value}" />
                 </Grid>
             </DataTemplate>
         </ItemsControl.ItemTemplate>

@@ -1,6 +1,6 @@
 # Commands
 
-We have yet to discuss an important concept in WPF: commands. Earlier in this tutorial, we made use of buttons. We relied on the `Click` event to react to a button click:
+We have yet to discuss an important concept in Avalonia: commands. Earlier in this tutorial, we made use of buttons. We relied on the `Click` event to react to a button click:
 
 ```xaml
 In XAML:
@@ -24,9 +24,9 @@ private void OnClick(object sender, RoutedEventArgs args)
 }
 ```
 
-But we might as well link the button straight with the view model instead of going through an intermediate `OnClick`. Now, you might think there's a way to tell WPF to look for the `OnClick` in the view model instead of the `.cs` file associated with the XAML, but that would be wrong:
+But we might as well link the button straight with the view model instead of going through an intermediate `OnClick`. Now, you might think there's a way to tell Avalonia to look for the `OnClick` in the view model instead of the `.cs` file associated with the XAML, but that would be wrong:
 
-* The `OnClick` method receives a `RoutedEventArgs`-typed argument, which is WPF specific. It would violate the layering to infect the view model with this type.
+* The `OnClick` method receives a `RoutedEventArgs`-typed argument, which is Avalonia specific. It would violate the layering to infect the view model with this type.
 * The designers decided to add a bit of extra functionality to it which cannot be implemented by linking to a single method.
 
 We now discuss this bit of extra functionality.
@@ -91,7 +91,7 @@ interface ICommand
 }
 ```
 
-There's one thing still missing: `CanExecute` can change value at any time, and when it does, WPF needs to redraw the controls, e.g. turn them gray. Technically, we could make use of cells:
+There's one thing still missing: `CanExecute` can change value at any time, and when it does, Avalonia needs to redraw the controls, e.g. turn them gray. Technically, we could make use of cells:
 
 ```cs
 interface ICommand
@@ -105,7 +105,7 @@ interface ICommand
 The real `ICommand` is slightly different:
 
 * `Cell` is our own invention.
-* WPF adds a bit of flexibility by adding an extra `object` parameter. We'll show you how to use it later.
+* Avalonia adds a bit of flexibility by adding an extra `object` parameter. We'll show you how to use it later.
 
 The real `ICommand` is
 
@@ -204,7 +204,7 @@ In the XAML, link the button and the command:
     <Button Grid.Column="2"
             Content="+"
 +           Command="{Binding Increment}"
-            Style="{StaticResource buttonStyle}" />
+            Classes="button" />
 ```
 
 Run the application to check if the `+` button works.

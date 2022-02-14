@@ -58,7 +58,7 @@ Next, add a button:
 
 Visual Studio will complain:
 
-> The property "Content" can only be set once.
+> Unable to find a setter that allows multiple assignments to the property Content.
 
 Apparently, a `Window` is allowed to contain only a single child control.
 This may seem rather absurd: how are we to build a decent GUI with such an extreme restriction?
@@ -70,11 +70,11 @@ Let's assume a `Window` does indeed allow for multiple children. Layout-wise, ma
 * How should they be aligned? Should they be at the top? Or should they instead be docked to the right side?
 * What size should they be? Should they fill the window, or only use whatever room they actually need?
 
-It would certainly have been possible for the authors of WPF to put this extra layout functionality in the `Window` class, but design-wise, that would have been a terrible idea. First, the `Window` class would need to contain a large amount of extra code. Secondly, all this code would need to be duplicated wherever the same layout functionality is required.
+It would certainly have been possible for the authors of Avlonia to put this extra layout functionality in the `Window` class, but design-wise, that would have been a terrible idea. First, the `Window` class would need to contain a large amount of extra code. Secondly, all this code would need to be duplicated wherever the same layout functionality is required.
 
-Instead, WPF introduces *layout panels*. These are special objects that take a number of child controls and position them according to certain rules. For example,
+Instead, Avlonia introduces *layout panels*. These are special objects that take a number of child controls and position them according to certain rules. For example,
 
-* `StackPanel` can be used to arrange controls either horizontally or vertically. For example, a typical listbox shows its items one below the other. In WPF, we would use a `StackPanel` to achieve that.
+* `StackPanel` can be used to arrange controls either horizontally or vertically. For example, a typical listbox shows its items one below the other. In Avlonia, we would use a `StackPanel` to achieve that.
 * `Grid` lets you position controls in a grid. This panel comes in handy when you want to align controls.
 * `DockPanel` puts controls at the edges. For example, to place a toolbar at the top and a status bar at the bottom, you'd use a `DockPanel`.
 
@@ -217,7 +217,7 @@ In order to implement step 1, we need a way to refer to the text box. Let's give
     </Window>
 ```
 
-Adding the `x:Name="textBox"` lets WPF generate a variable named `textBox` that contains a reference to the `TextBox` object. Let's check this:
+Adding the `Name="textBox"` lets Avlonia generate a variable named `textBox` that contains a reference to the `TextBox` object. Let's check this:
 
 ```diff
     namespace View

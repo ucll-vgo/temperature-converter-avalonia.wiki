@@ -182,13 +182,13 @@ Code written in `ConvertToCelsius` will be executed each time the user presses t
 
             private void ConvertToCelsius(object sender, RoutedEventArgs e)
             {
-+               MessageBox.Show(this, "You clicked the button", "Clicked!");
++               Title = "You clicked the button";
             }
         }
     }
 ```
 
-Run the program and click the button. Check that a message box is indeed shown.
+Run the program and click the button. Check that the title of the window has changed.
 
 We can now implement our intended behavior: when the user clicks the button, the contents of the text box should be converted to degrees Celsius. E.g., if the user entered `100`, a button click should turn that 100&deg;F into 37,78&deg;C. These are the necessary steps:
 
@@ -234,7 +234,8 @@ Adding the `Name="textBox"` lets Avlonia generate a variable named `textBox` tha
 
             private void ConvertToCelsius(object sender, RoutedEventArgs e)
             {
--               MessageBox.Show(this, "You clicked the button", "Clicked!");
+-               Title = "You clicked the button";
++               var textBox = this.FindControl<TextBox>("textBox");
 +               textBox.Text = "You clicked the button";
             }
         }

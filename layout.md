@@ -254,6 +254,7 @@ Styles are WPF's answer to your wishes. We show how to group all text blocks' pr
 -               <GradientStop Color="Gray" Offset="0" />
 -               <GradientStop Color="White" Offset="1" />
 -           </LinearGradientBrush>
+-        </Window.Resources>
 +        <Window.Styles>
 +           <Style Selector="TextBlock.label">
 +               <Setter Property="Background">
@@ -268,7 +269,7 @@ Styles are WPF's answer to your wishes. We show how to group all text blocks' pr
 +               <Setter Property="FontSize" Value="16" />
 +               <Setter Property="Padding" Value="2" />
 +           </Style>
-        </Window.Resources>
++       </Window.Styles>
         <StackPanel>
 -           <TextBlock Text="Celsius" FontWeight="Bold" FontSize="16" Padding="2" Background="{StaticResource labelBackgroundBrush}" />
 +           <TextBlock Text="Celsius" Classes="label" />

@@ -9,7 +9,10 @@ For Windows users: Visual Studio 2022 and later
 - [Plugin](https://marketplace.visualstudio.com/items?itemName=AvaloniaTeam.AvaloniaVS)
 
 For Mac and Linux users
-- Use the following command in CLI: dotnet new -i Avalonia.Templates
+- Use the following command in CLI: 
+  ```
+  dotnet new -i Avalonia.Templates
+  ```
 
 # Disclaimer
 

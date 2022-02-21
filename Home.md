@@ -2,11 +2,14 @@
 
 Avalonia framework does not come by default with Visual Studio. You'll have to add support for Avalonia by installing a plugin.
 
-For all Visual Studio version before 2022
+For Windows users: all Visual Studio versions before 2022
 - [Plugin](https://marketplace.visualstudio.com/items?itemName=AvaloniaTeam.AvaloniaforVisualStudio)
 
-For Visual Sutdio 2022 and later
+For Windows users: Visual Studio 2022 and later
 - [Plugin](https://marketplace.visualstudio.com/items?itemName=AvaloniaTeam.AvaloniaVS)
+
+For Mac and Linux users
+- Use the following command in CLI: dotnet new -i Avalonia.Templates
 
 # Disclaimer
 
